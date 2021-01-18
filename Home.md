@@ -16,5 +16,5 @@ the project
 [[API reference|API-reference]]
 
 ## Contributing
-Find instructions on writing your own custom code functionality
-[[here|Contributing-to-the-Custom-Code-library]].
+Find instructions on
+[[writing your own custom code functionality here|Contributing-to-the-Custom-Code-library]].
