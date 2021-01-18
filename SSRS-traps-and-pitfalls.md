@@ -61,9 +61,9 @@ sure to have this field feed the parameter's _Values_ (not its Labels).
 
 Note two things about this solution:
 * You can use parameters' Labels instead of Values in expressions by changing
-the automatic `Parameters!Foo.Value` to `Parameters!Foo._Label_`
+the automatic `Parameters!Foo.Value` to `Parameters!Foo.Label`
 * While parameter Values take whatever type you select in their properties
-dialogue box, Lablels are always Strings.
+dialogue box, Lablels are _always_ Strings.
 
 ## 3. Visible-Hidden-Visible parameter cascades
 This problem seems to be an SSRS bug rather than a design choice. Say you have
@@ -84,13 +84,14 @@ Param1(visible) --> Dataset2
 When the user changes `Param1`, SSRS re-evaluates `Dataset2`, then `Param2`.
 It ought to then re-evaluate `Dataset3` and `Param3`, but it seems that once one
 hidden parameter has been re-evaluated, the engine ignores any visible
-parameters further downstream, and the don't get updated.
+parameters further downstream, and they don't get updated.
 
 ### The solution (3)
 You can avoid this problem by creating a direct dependency between the visible
-parameters. In this example, you give `Dataset3` a query filter based on the
-value of the `Param1`. The filter doesn’t have to be meaningful though; so you
-should make it something vacuously true, like `Parameters!Param1.Value(0) > 0`.
+parameters. In this example, you would give `Dataset3` a query filter based on
+the value of the `Param1`. The filter doesn’t have to be meaningful though; so
+you should make it something vacuously true in the circumstances, like
+`Parameters!Param1.Value(0) <> 0`.
 
 ## 4. Losing line-breaks in expressions
 Line-breaks can make your life easier when formatting long expressions.
@@ -102,13 +103,13 @@ line-break disappears… enough said.
 ### The solution (4)
 There _is_ a work-around. But first, a PSA: if you insist on using line-breaks
 (which I do!), make sure you adopt the convention of putting at least one space
-at the start of every new line. Not the end – you won’t notice if you forget
-one at the end.
+at the start of every new line. Don't put spaces at the end! You won’t notice
+if you forget them at the end.
 
-The work-around is to just copy the text into any text editor, and then copy
-that and paste it back into the expression builder. The line-breaks will
-disappear again when you close the file, but you'll have them while you need
-them.
+The work-around is to just copy and paste the text into any text editor, and
+then copy that and paste it back into the expression builder. The line-breaks
+will disappear again when you close the file, but you'll have them while you
+need them.
 
 Incidentally: when you’re working on a long expression, it’s a good idea to
 rubber-duck-debug it in an IDE (such as VSCode) that has VB syntax
@@ -118,8 +119,8 @@ highlighting. This can help you catch syntax errors like unmatched brackets.
 Sometimes for cosmetic reasons you want to add a little white space on one or
 both sides of some text that appears in a report. I find this is especially
 common in the parameter panel, because the length of the parameter labels in
-the first row of the panel determine the width of their columns, meaning that
-any longer-labelled, lower parameters get obscenely line-broken.
+the first row of the panel determine the widths of their respective columns,
+meaning that any longer-labelled, lower parameters get obscenely line-broken.
 
 Unfortunately when the report is rendered to HTML to appear in a widget, any
 spaces you add as padding are removed.
