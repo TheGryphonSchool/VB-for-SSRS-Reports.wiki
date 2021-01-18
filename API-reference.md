@@ -5,6 +5,10 @@
 <tbody>
 <tr>
 <td><a href="#arrays">Arrays</a></td>
+<td><a href="#colourscale">ColourScale</a></td>
+</tr>
+<tr>
+<td><a href="#debugutilities">DebugUtilities</a></td>
 <td><a href="#lookupparams">LookupParams</a></td>
 </tr>
 <tr>
@@ -124,6 +128,54 @@ Parsing an array of Strings containing integers
  SumArray({"1", "2"}) => 3
 ```
 
+
+
+## ColourScale
+
+Create a colour scale - e.g. red-orange-green - in an SSRS report (one scale per report) and retrieve colours X% of the way along it.
+
+#### Remarks
+
+Usually it's unwise to expect an SSRS report to correctly maintain the state of custom code objects - they should be used as pure functions. In this case though, the global variable `header_colour_scale` is used to store state. This is safe for the reasons explained in the remarks for the function <a href="#colourfromscale-fraction-first-second-third-">#colourfromscale-fraction-first-second-third-</a>.
+
+### ColourFromScale(fraction, first, second, third)
+
+Retreives a colour `fraction` of the way along a colour scale. If the scale doesn't exist, it creates it using 2 or 3 hexadecimal colours specified by the `first`, `second` (and optionally `third`) arguments.
+
+| Name | Description |
+| ---- | ----------- |
+| fraction | *System.Double*<br>A double, f where 0.0 <= f <= 1.0, representing the fraction along the scale of the desired colour. See examples. |
+| first | *System.String*<br>The colour at 0% on the colour scale. A hexadecimal colour stored in a String. The hex value should have all 6 characters, not just 3. e.g. `"#00ff00"`, not `"#0f0"`, for the colour green. |
+| second | *System.String*<br>A hexadecimal colour stored in a String. Will be the colour at 100% on the colour scale if the `third` parameter is omitted. Otherwise it will be at 50%. |
+| third | *System.String*<br>Optional. A hexadecimal colour stored in a String. Will be the colour at 100% on the colour scale if supplied. |
+
+#### Returns
+
+
+
+#### Remarks
+
+Checks whether the colour scale has been lost (or never existed) before it uses it, and recreates it if it necessary. This is why the data to recreate the scale must always be passed when the caller attempts to retrieve a colour.
+
+#### Example
+
+Using an red-orange-green colour scale 
+```
+
+         >>> ColourFromScale(1, "#ff0000", "#ffbf00", "#00ff00")
+         "#00ff00"
+         >>> ColourFromScale(0.5, "#ff0000", "#ffbf00", "#00ff00")
+         "#ffbf00"
+         >>> ColourFromScale(0.2, "#ff0000", "#ffbf00", "#00ff00")
+         "#ff4d00"
+     
+```
+
+
+
+## DebugUtilities
+
+These ulitiles are useful in debugging an SSRS report, but should not be included in the shipped version of any report.
 
 
 ## LookupParams
