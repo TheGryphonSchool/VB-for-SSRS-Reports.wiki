@@ -1,4 +1,4 @@
-# Changing the requirements for an SSRS report
+# Bundling custom code for an SSRS report
 You can achieve this using any text editor and running the executable (option
 1), or by using Visual Studio (option 2). The former will be faster.
 
